@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenTwin AI - Digital Twin & Sustainability OS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo" onclick="scrollToSection('dashboard')" style="cursor: pointer;">
+            <span class="icon">⚡</span> GreenTwin <span class="accent">AI</span> <span class="version-tag">v1.0</span>
+        </div>
+        <div class="nav-links">
+            <a href="#dashboard" onclick="scrollToSection('dashboard')">Dashboard</a>
+            <a href="#how-it-works" onclick="scrollToSection('how-it-works')">How It Works</a>
+            <a href="#twin" onclick="scrollToSection('twin')">Digital Twin</a>
+            <a href="#faq" onclick="scrollToSection('faq')">FAQ</a>
+            <a href="#about" onclick="scrollToSection('about')">About Us</a>
+        </div>
+        <div class="nav-right">
+            <!-- Theme Toggle Button -->
+            <button id="themeToggle" onclick="toggleTheme()" class="theme-btn">☀️ Light</button>
+            <div class="live-score">
+                <span class="pulse-dot"></span> LIVE SCORE: <span id="score">87/100</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Hero Header -->
+        <header id="dashboard" class="hero-card scroll-target">
+            <div class="tag-badge">⚡ AI DIGITAL TWIN • SUSTAINABILITY OS</div>
+            <h1>Build Your <span class="gradient-text">Digital Twin</span>.<br>Save Energy. Save Money.<br><span class="gradient-blue-text">Save the Planet.</span></h1>
+            <p>AI-powered sustainability analysis for homes, businesses, schools, and industries. Predict future scenarios, unlock personalized roadmaps, and cut your carbon footprint.</p>
+        </header>
+
+        <!-- Dynamic Quick Action Control Center -->
+        <section class="quick-actions-bar">
+            <button class="action-btn glow-green" onclick="scrollToSection('twin')">
+                <span class="btn-icon">⚡</span> Start Analysis
+            </button>
+            <button class="action-btn glow-blue" onclick="scrollToSection('how-it-works')">
+                <span class="btn-icon">🔍</span> How It Works
+            </button>
+            <button class="action-btn glow-purple" onclick="triggerFileUpload()">
+                <span class="btn-icon">📄</span> Upload Utility Bill
+            </button>
+            <button class="action-btn glow-orange" onclick="alert('Simulating 5kW Roof Solar Feasibility...')">
+                <span class="btn-icon">☀️</span> Solar Feasibility
+            </button>
+        </section>
+
+        <!-- Executive Analytics Metrics Grid -->
+        <section class="dashboard-grid">
+            <div class="metric-card border-green">
+                <div class="card-header">
+                    <span class="metric-title">Sustainability Score</span>
+                    <span class="card-badge badge-green">Top 10%</span>
+                </div>
+                <span class="metric-value text-neon" id="dashScore">87/100</span>
+                <span class="metric-subtext">↗ +4 pts vs last month</span>
+            </div>
+
+            <div class="metric-card border-blue">
+                <div class="card-header">
+                    <span class="metric-title">Monthly Electricity Cost</span>
+                    <span class="card-badge badge-blue">Optimizable</span>
+                </div>
+                <span class="metric-value text-blue" id="dashCost">₹14,250</span>
+                <span class="metric-subtext">📉 14% waste identified</span>
+            </div>
+
+            <div class="metric-card border-emerald">
+                <div class="card-header">
+                    <span class="metric-title">Carbon Footprint</span>
+                    <span class="card-badge badge-emerald">Eco Active</span>
+                </div>
+                <span class="metric-value text-emerald" id="dashCo2">2.4 Tons</span>
+                <span class="metric-subtext">🌱 Equiv. to 40 trees/yr</span>
+            </div>
+
+            <div class="metric-card border-orange">
+                <div class="card-header">
+                    <span class="metric-title">Idle Power Waste</span>
+                    <span class="card-badge badge-orange">Action Needed</span>
+                </div>
+                <span class="metric-value text-orange" id="dashWaste">180 kWh</span>
+                <span class="metric-subtext">⚠️ Standby loads active</span>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="glass-panel scroll-target">
+            <div class="section-tag">HOW IT WORKS</div>
+            <h3 class="section-heading">Three steps to your digital sustainability twin.</h3>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-header">
+                        <span class="step-icon">🏢</span>
+                        <span class="step-number">01</span>
+                    </div>
+                    <h3>Model Your Space</h3>
+                    <p>Feed your building's profile — area, appliances, usage — into the digital twin.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-header">
+                        <span class="step-icon">🧠</span>
+                        <span class="step-number">02</span>
+                    </div>
+                    <h3>AI Analyzes Everything</h3>
+                    <p>Our AI simulates consumption, wastage, carbon, and solar potential in seconds.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-header">
+                        <span class="step-icon">📈</span>
+                        <span class="step-number">03</span>
+                    </div>
+                    <h3>Get Your Roadmap</h3>
+                    <p>Personalized 5-year action plan with ROI, savings, and carbon reductions.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Visuals & Live Activity Stream -->
+        <div class="twin-analytics-wrapper">
+            <!-- Appliance Breakdown Visualizer -->
+            <section class="glass-panel analytics-panel">
+                <h3>⚡ Real-Time Load Distribution Breakdown</h3>
+                <p class="panel-subtitle">Calculated by GreenTwin AI physics engine</p>
+
+                <div class="bar-chart-container">
+                    <div class="chart-item">
+                        <div class="chart-label">
+                            <span>HVAC & Air Conditioning</span>
+                            <span class="percentage-text text-neon">42%</span>
+                        </div>
+                        <div class="progress-bg"><div class="progress-fill fill-green" style="width: 42%;"></div></div>
+                    </div>
+
+                    <div class="chart-item">
+                        <div class="chart-label">
+                            <span>EV Charging Station</span>
+                            <span class="percentage-text text-blue">28%</span>
+                        </div>
+                        <div class="progress-bg"><div class="progress-fill fill-blue" style="width: 28%;"></div></div>
+                    </div>
+
+                    <div class="chart-item">
+                        <div class="chart-label">
+                            <span>Lighting & Appliances</span>
+                            <span class="percentage-text text-purple">18%</span>
+                        </div>
+                        <div class="progress-bg"><div class="progress-fill fill-purple" style="width: 18%;"></div></div>
+                    </div>
+
+                    <div class="chart-item">
+                        <div class="chart-label">
+                            <span>Standby / Phantom Load</span>
+                            <span class="percentage-text text-orange">12%</span>
+                        </div>
+                        <div class="progress-bg"><div class="progress-fill fill-orange" style="width: 12%;"></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live AI Feed -->
+            <section class="glass-panel stream-panel">
+                <h3>🧠 AI Anomaly Feed</h3>
+                <div class="feed-list">
+                    <div class="feed-item alert-high">
+                        <div class="feed-badge">CRITICAL</div>
+                        <div>
+                            <strong>HVAC Compressor Anomaly</strong>
+                            <p>Zone 2 cooling unit running during un-occupied hours (2 AM – 5 AM).</p>
+                        </div>
+                    </div>
+
+                    <div class="feed-item alert-medium">
+                        <div class="feed-badge badge-blue">RECOMMENDATION</div>
+                        <div>
+                            <strong>Peak Tariff Shift</strong>
+                            <p>Shift high-load machinery schedules after 10:00 PM to save up to ₹1,800/mo.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Dynamic Form Section (Digital Twin) -->
+        <section id="twin" class="glass-panel scroll-target">
+            <div class="section-tag">DIGITAL TWIN CALCULATOR</div>
+            <h3 class="section-heading">Instantiate Building Twin Parameters</h3>
+            <form id="twinForm" onsubmit="event.preventDefault(); runAnalysis();">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Property Variant</label>
+                        <select id="propertyType">
+                            <option value="residential">Residential Home</option>
+                            <option value="commercial">Commercial Office</option>
+                            <option value="industrial">Industrial Plant</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Monthly Bill (₹)</label>
+                        <input type="number" id="monthlyBill" placeholder="e.g. 15000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Units Consumed (kWh)</label>
+                        <input type="number" id="kwhUnits" placeholder="e.g. 1200" required>
+                    </div>
+                </div>
+                <button type="button" onclick="runAnalysis()" class="btn-primary">Run AI Optimization Engine</button>
+            </form>
+        </section>
+
+        <!-- AI Output Results -->
+        <section id="resultsSection" class="glass-panel scroll-target hidden">
+            <h3>AI Twin Diagnostic Summary</h3>
+            <div class="metrics-grid">
+                <div class="metric-card border-green">
+                    <span class="metric-title">Predicted Monthly Savings</span>
+                    <span class="metric-value text-neon" id="savingsVal">₹0</span>
+                </div>
+                <div class="metric-card border-blue">
+                    <span class="metric-title">CO₂ Emission Reduction</span>
+                    <span class="metric-value text-blue" id="co2Val">0 Tons</span>
+                </div>
+                <div class="metric-card border-emerald">
+                    <span class="metric-title">System Efficiency</span>
+                    <span class="metric-value text-emerald" id="efficiencyVal">0%</span>
+                </div>
+            </div>
+            <div class="roadmap-box">
+                <h3>Recommended Action Plan (0–3 Months)</h3>
+                <p id="roadmapAction">Awaiting simulation data...</p>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="glass-panel scroll-target">
+            <div class="section-tag">FAQ</div>
+            <h3>Frequently Asked Questions</h3>
+            <p class="panel-subtitle">Everything you need to know about GreenTwin AI</p>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>How accurate are GreenTwin AI's predictive calculations?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our predictive model utilizes real-time tariff structures, machine learning load pattern recognition, and micro-climate data to achieve an accuracy rating of up to 92–95% compared to actual utility billing data.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Do I need to install hardware sensors to use this platform?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>No! GreenTwin AI generates software-based Digital Twins using your property dimensions, occupancy profile, and electricity bill metadata. Hardware IoT sensors are completely optional for real-time telemetry.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>How does the AI determine solar power suitability?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>The solar engine analyzes your roof area, geographical solar irradiance indices, monthly energy consumption baselines, and local government subsidies to estimate required kW capacity, payback period, and 25-year ROI.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="glass-panel scroll-target">
+            <h3>About Us</h3>
+            <p class="about-desc">
+                At GreenTwin AI, we are committed to revolutionizing how buildings and industrial infrastructure manage energy. 
+                Using digital twin technology and predictive AI analytics, our platform identifies inefficiencies, cuts operational costs, and delivers actionable decarbonization roadmaps.
+            </p>
+            
+            <div class="contact-card">
+                <h3>Get In Touch</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <div>
+                            <strong>Email Us:</strong>
+                            <p><a href="mailto:support@greentwin.ai">support@greentwin.ai</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <div>
+                            <strong>Call Us:</strong>
+                            <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Exact Navigation Scroll Adjustment
+        function scrollToSection(id) {
+            const target = document.getElementById(id);
+            if (target) {
+                const navHeight = document.querySelector('.navbar').offsetHeight;
+                const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
+                const offsetPosition = elementPosition - navHeight - 15; // 15px breathing margin
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeToggle');
+            body.classList.toggle('light-mode');
+
+            if (body.classList.contains('light-mode')) {
+                btn.innerText = '🌙 Dark';
+            } else {
+                btn.innerText = '☀️ Light';
+            }
+        }
+
+        function triggerFileUpload() {
+            alert('Drop your utility bill PDF or Image to run OCR parsing.');
+        }
+
+        function toggleFaq(button) {
+            const faqItem = button.parentElement;
+            const isOpen = faqItem.classList.contains('active');
+
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+                item.querySelector('.faq-icon').innerText = '+';
+            });
+
+            if (!isOpen) {
+                faqItem.classList.add('active');
+                button.querySelector('.faq-icon').innerText = '−';
+            }
+        }
+
+        async function runAnalysis() {
+            const billInput = document.getElementById('monthlyBill').value;
+            const unitsInput = document.getElementById('kwhUnits').value;
+            const type = document.getElementById('propertyType').value;
+
+            if(!billInput || !unitsInput) {
+                alert('Please fill out both the Monthly Bill and Units fields.');
+                return;
+            }
+
+            const bill = parseFloat(billInput);
+            const units = parseFloat(unitsInput);
+
+            let savings, co2, efficiency, recommendation;
+
+            try {
+                const response = await fetch('http://127.0.0.1:5000/api/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ bill: bill, kwh: units, type: type })
+                });
+
+                if(response.ok) {
+                    const data = await response.json();
+                    savings = data.projected_savings;
+                    co2 = data.co2_reduction_tons;
+                    efficiency = data.efficiency_rating;
+                    recommendation = data.immediate_recommendation;
+                } else {
+                    throw new Error('API server offline');
+                }
+            } catch (err) {
+                const wasteFactor = type === 'industrial' ? 0.22 : (type === 'commercial' ? 0.16 : 0.12);
+                savings = Math.round(bill * wasteFactor);
+                co2 = ((units * 0.85 * wasteFactor) / 1000).toFixed(2);
+                efficiency = Math.max(45, Math.min(95, Math.round(100 - (wasteFactor * 250))));
+
+                if (type === 'commercial') {
+                    recommendation = "Deploy Smart HVAC Scheduling & shift high-load server array cooling routines to off-peak tariff hours (after 10:00 PM).";
+                } else if (type === 'industrial') {
+                    recommendation = "Install Power Factor Correction Capacitor banks and optimize peak-load distribution across operational shifts.";
+                } else {
+                    recommendation = "Replace legacy AC compressors with 5-Star Inverter units & deploy smart plug arrays on idle standby devices.";
+                }
+            }
+
+            document.getElementById('savingsVal').innerText = `₹${savings.toLocaleString('en-IN')}`;
+            document.getElementById('co2Val').innerText = `${co2} Tons`;
+            document.getElementById('efficiencyVal').innerText = `${efficiency}%`;
+            document.getElementById('roadmapAction').innerText = recommendation;
+
+            document.getElementById('dashCost').innerText = `₹${bill.toLocaleString('en-IN')}`;
+            document.getElementById('dashScore').innerText = `${efficiency}/100`;
+
+            const resultsSection = document.getElementById('resultsSection');
+            resultsSection.classList.remove('hidden');
+            scrollToSection('resultsSection');
+        }
+    </script>
+</body>
+</html>
